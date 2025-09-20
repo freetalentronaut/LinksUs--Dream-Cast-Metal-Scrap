@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ META ============ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dream Cast Metal Scrap — Premium Architectural & Furniture Fittings</title>
+  <meta name="description" content="Dream Cast Metal Scrap — Manufacturer & Supplier of premium Brass, Steel & Aluminium hardware since 2007. Hinges, Tower Bolts, Glass Fittings, CNC custom parts and more." />
+
+  <!-- ============ FONTS & TAILWIND ============ -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0a0f0c",
+            ink2: "#0e1511",
+            leaf: "#22c55e",
+            leaf2: "#16a34a",
+            mint: "#4ade80",
+            smoke: "rgba(255,255,255,.08)",
+            line: "rgba(34,197,94,.25)"
+          },
+          fontFamily: {
+            sans: ["Inter","system-ui","sans-serif"],
+            display: ["Playfair Display","serif"]
+          },
+          boxShadow: {
+            glow: "0 0 40px rgba(34,197,94,.45)",
+            soft: "0 10px 40px rgba(0,0,0,.35)"
+          },
+          keyframes: {
+            float: { "0%":{transform:"translateY(0)"}, "50%":{transform:"translateY(-12px)"}, "100%":{transform:"translateY(0)"} },
+            fadeUp: { "0%":{opacity:0, transform:"translateY(18px)"}, "100%":{opacity:1, transform:"translateY(0)"} },
+            glowPulse: { "0%":{boxShadow:"0 0 0 0 rgba(34,197,94,.45)"}, "70%":{boxShadow:"0 0 0 24px rgba(34,197,94,0)"}, "100%":{boxShadow:"0 0 0 0 rgba(34,197,94,0)"} },
+            ringSpin: { "0%":{transform:"rotate(0deg)"}, "100%":{transform:"rotate(360deg)"} },
+            gridShift: {"0%":{backgroundPosition:"0 0,0 0"},"100%":{backgroundPosition:"60px 60px,-60px -60px"}}
+          },
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            fadeUp: "fadeUp .9s ease forwards",
+            glowPulse: "glowPulse 2.6s ease-out infinite",
+            ringSpinSlow: "ringSpin 14s linear infinite",
+            gridShift: "gridShift 16s linear infinite"
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ============ STYLES ============ -->
+  <style>
+    :root{
+      --ink:#0a0f0c; --ink2:#0e1511;
+      --leaf:#22c55e; --leaf2:#16a34a; --mint:#4ade80;
+      --line:rgba(34,197,94,.2);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(1200px 600px at 10% -10%, rgba(34,197,94,.10), transparent 60%), radial-gradient(1200px 600px at 120% 10%, rgba(20,255,120,.06), transparent 60%), linear-gradient(180deg, var(--ink) 0%, var(--ink2) 100%); color:#f7fff9; }
+    .glass { background: rgba(12,20,16,.6); backdrop-filter: blur(12px); }
+    .gridbg{
+      background-image: linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 30px 30px,30px 30px;
+    }
+    .btn{ position:relative; overflow:hidden; }
+    .btn::after{
+      content:""; position:absolute; inset:0; transform: translateX(-100%);
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transition: transform .6s ease;
+    }
+    .btn:hover::after{ transform: translateX(100%); }
+    .link-underline{
+      background-image: linear-gradient(currentColor,currentColor);
+      background-size: 0% 2px; background-repeat:no-repeat; background-position: 0 100%;
+      transition: background-size .3s ease;
+    }
+    .link-underline:hover{ background-size: 100% 2px; }
+    .tilt { transition: transform .35s ease; transform-style: preserve-3d; }
+    .tilt:hover { transform: perspective(800px) rotateX(6deg) rotateY(-6deg) scale(1.02); }
+    .ring { position:absolute; inset:-6px; border-radius:22px; background: conic-gradient(from 0deg, rgba(34,197,94,.0), rgba(34,197,94,.45), rgba(34,197,94,.0)); filter: blur(12px); }
+    /* Scroll appear utility */
+    .sa{ opacity:0; transform: translateY(18px); }
+    .sa.in{ opacity:1; transform:none; transition: all .9s ease; }
+    .sa.stagger>*{ opacity:0; transform: translateY(16px); transition: all .7s ease; }
+    .sa.stagger.in>*{ opacity:1; transform:none; }
+    .sa.stagger.in>*:nth-child(1){ transition-delay:.08s }
+    .sa.stagger.in>*:nth-child(2){ transition-delay:.16s }
+    .sa.stagger.in>*:nth-child(3){ transition-delay:.24s }
+    .sa.stagger.in>*:nth-child(4){ transition-delay:.32s }
+    .sa.stagger.in>*:nth-child(5){ transition-delay:.40s }
+    /* Progress bar */
+    #progress { position:fixed; top:0; left:0; height:3px; width:0%; background: linear-gradient(90deg, var(--leaf), var(--mint)); z-index:80; }
+    /* Prefers reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .animate-float, .animate-glowPulse, .animate-ringSpinSlow, .animate-gridShift { animation: none !important; }
+      .sa, .sa.stagger>* { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-leaf/20 selection:text-white">
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div id="progress"></div>
+
+  <!-- ============ FLOATING TALENTRONAUT ICON ============ -->
+  <a href="https://www.talentronaut.in/" target="_blank" class="fixed bottom-6 right-6 z-50 group" aria-label="Talentronaut">
+    <div class="relative p-2 rounded-full bg-gradient-to-br from-leaf/20 to-mint/20 shadow-glow">
+      <div class="absolute -inset-3 rounded-full blur-xl bg-leaf/25 animate-glowPulse"></div>
+      <div class="relative grid place-items-center rounded-full border border-line bg-black/60 backdrop-blur-lg">
+        <div class="absolute -inset-2 rounded-full border-2 border-leaf/40 animate-ringSpinSlow"></div>
+        <img src="logo.jpg" alt="Talentronaut" class="h-20 w-20 p-2 rounded-full object-contain transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"/>
+      </div>
+    </div>
+  </a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="nav" class="sticky top-0 z-40 border-b border-line/60 glass">
+    <div class="max-w-7xl mx-auto h-16 flex items-center justify-between px-4 sm:px-6">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <svg class="h-9 w-9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="#22c55e" stroke-width="3"/>
+          <path d="M18 40V24h12c7 0 12 4 12 8s-5 8-12 8H18Z" stroke="#4ade80" stroke-width="3"/>
+        </svg>
+        <span class="font-display text-xl sm:text-2xl tracking-wide"><span class="text-leaf">Dream Cast</span> Metal Scrap</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:text-leaf link-underline">About</a>
+        <a href="#services" class="hover:text-leaf link-underline">Services</a>
+        <a href="#products" class="hover:text-leaf link-underline">Products</a>
+        <a href="#process" class="hover:text-leaf link-underline">Process</a>
+        <a href="#stats" class="hover:text-leaf link-underline">Stats</a>
+        <a href="#contact" class="btn rounded-full border border-line px-4 py-2 hover:bg-leaf hover:text-black">Get Quote</a>
+      </nav>
+
+      <!-- Mobile -->
+      <button id="menuBtn" class="md:hidden inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2">Menu</button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-line/50 glass">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid gap-2">
+        <a href="#about" class="py-2">About</a>
+        <a href="#services" class="py-2">Services</a>
+        <a href="#products" class="py-2">Products</a>
+        <a href="#process" class="py-2">Process</a>
+        <a href="#stats" class="py-2">Stats</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="relative overflow-hidden">
+    <!-- Ambient blobs -->
+    <div class="absolute -top-24 -left-16 w-80 h-80 rounded-full bg-leaf/20 blur-3xl animate-float"></div>
+    <div class="absolute -bottom-24 -right-16 w-[26rem] h-[26rem] rounded-full bg-mint/20 blur-3xl animate-float" style="animation-duration: 8s;"></div>
+
+    <div class="gridbg animate-gridShift">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="sa">
+            <p class="uppercase tracking-[.28em] text-leaf/80 text-xs font-semibold">Since 2007 • Jamnagar, Gujarat</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight mt-2">Premium <span class="text-leaf">Furniture</span> & <span class="text-leaf">Architectural</span> Hardware</h1>
+            <p class="mt-4 text-white/80 max-w-xl">Manufacturer & Supplier of Hinges, Tower Bolts, Glass Fittings & Customized Brass CNC components — trusted across India.</p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#products" class="btn rounded-full bg-leaf text-black px-6 py-3 font-semibold shadow-glow hover:bg-mint">Explore Products</a>
+              <a href="#contact" class="btn rounded-full border border-line px-6 py-3 hover:bg-white/5">Get a Custom Quote</a>
+            </div>
+          </div>
+          <div class="sa">
+            <div class="relative rounded-3xl overflow-hidden border border-line shadow-soft tilt">
+              <span class="ring"></span>
+              <img class="w-full h-full object-cover" src="machine.jpg" alt="Precision metal hardware"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sa stagger">
+          <div class="rounded-xl glass border border-line p-5">
+            <div class="text-lg font-bold">CNC Custom Parts</div>
+            <p class="text-sm text-white/80 mt-1">Brass turning for industrial needs.</p>
+          </div>
+          <div class="rounded-xl glass border border-line p-5">
+            <div class="text-lg font-bold">Architectural Fittings</div>
+            <p class="text-sm text-white/80 mt-1">Hinges, tower bolts & more.</p>
+          </div>
+          <div class="rounded-xl glass border border-line p-5">
+            <div class="text-lg font-bold">Material Range</div>
+            <p class="text-sm text-white/80 mt-1">Brass • Steel • Aluminium</p>
+          </div>
+          <div class="rounded-xl glass border border-line p-5">
+            <div class="text-lg font-bold">Nationwide Supply</div>
+            <p class="text-sm text-white/80 mt-1">Dealers, builders & industries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="sa">
+        <h2 class="font-display text-3xl md:text-4xl">About <span class="text-leaf">Dream Cast Metal Scrap</span></h2>
+        <p class="mt-4 text-white/85">We are a Jamnagar-based Manufacturer & Supplier of premium hardware since 2007, founded by <b>Taher Gandhi</b>. Our portfolio spans Furniture & Architectural fittings like <i>hinges, tower bolts, glass fittings</i>, plus <i>customized brass turning & CNC</i> products for industrial use.</p>
+        <p class="mt-3 text-white/75">With deep manufacturing expertise & a national dealer network, we deliver durability, precision & competitive pricing to builders, wholesalers & industries across India.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#process" class="link-underline text-leaf font-semibold">Our Process →</a>
+          <a href="#contact" class="link-underline text-leaf font-semibold">Contact →</a>
+        </div>
+      </div>
+      <div class="sa">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <img class="rounded-2xl border border-line tilt" src="workshop.jpg" alt="Workshop" />
+          <img class="rounded-2xl border border-line tilt" src="hardware.jpg" alt="Machining" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="py-16 lg:py-24 bg-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl md:text-4xl">What We <span class="text-leaf">Offer</span></h2>
+        <p class="text-white/75 mt-2">Precision manufacturing with an obsession for quality.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6 sa stagger">
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Architectural Hardware</h3>
+          <p class="text-sm text-white/70 mt-2">Hinges, glass fittings, tower bolts engineered for durability & smooth performance.</p>
+        </article>
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Furniture Fittings</h3>
+          <p class="text-sm text-white/70 mt-2">High-quality components for furniture OEMs & dealers nationwide.</p>
+        </article>
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Brass Turning & CNC</h3>
+          <p class="text-sm text-white/70 mt-2">Custom industrial parts — strict tolerances & consistent finish.</p>
+        </article>
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Material Options</h3>
+          <p class="text-sm text-white/70 mt-2">Brass, Stainless Steel & Aluminium as per design & use-case.</p>
+        </article>
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Bulk Supply</h3>
+          <p class="text-sm text-white/70 mt-2">Fast logistics, reliable packaging & national distribution.</p>
+        </article>
+        <article class="rounded-2xl glass border border-line p-6 tilt">
+          <h3 class="font-semibold text-lg">Custom Finishes</h3>
+          <p class="text-sm text-white/70 mt-2">Satin, Antique, Chrome, Matt — tailored to your line’s look.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS GRID ============ -->
+  <section id="products" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl md:text-4xl">Signature <span class="text-leaf">Products</span></h2>
+        <p class="text-white/75 mt-2">A curated snapshot — ask for complete catalog.</p>
+      </header>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sa stagger">
+        <!-- Card -->
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="steel.jpeg" alt="Hinges">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">Brass Hinges</h3>
+            <p class="text-sm text-white/80">Smooth action • Long life</p>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="image.jpeg" alt="Tower bolt">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">Tower Bolts</h3>
+            <p class="text-sm text-white/80">Secure • Robust • Finish options</p>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="hardware2.jpeg" alt="Glass hardware">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">Glass Fittings</h3>
+            <p class="text-sm text-white/80">Clamps • Brackets • Connectors</p>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="machine.jpg" alt="CNC">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">CNC Turned Parts</h3>
+            <p class="text-sm text-white/80">Precision brass components</p>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="steel.jpeg" alt="Aluminium parts">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">Aluminium Fittings</h3>
+            <p class="text-sm text-white/80">Lightweight • Durable</p>
+          </div>
+        </div>
+        <div class="relative group rounded-2xl overflow-hidden border border-line glass tilt">
+          <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110" src="steel.jpeg" alt="Steel parts">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-4">
+            <h3 class="font-semibold">Stainless Steel</h3>
+            <p class="text-sm text-white/80">Strength • Finish consistency</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8 sa">
+        <a href="#contact" class="btn rounded-full border border-line px-6 py-3 hover:bg-leaf hover:text-black font-semibold">Request Full Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS / TIMELINE ============ -->
+  <section id="process" class="py-16 lg:py-24 bg-black/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl md:text-4xl">How We <span class="text-leaf">Work</span></h2>
+        <p class="text-white/75 mt-2">Clarity • Speed • Quality checks — every single time.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-4 gap-6 sa stagger">
+        <div class="rounded-2xl glass border border-line p-6">
+          <div class="text-3xl font-extrabold text-leaf">01</div>
+          <div class="font-semibold mt-2">Discovery & Specs</div>
+          <p class="text-sm text-white/75 mt-1">We align on drawings, finishes & volume.</p>
+        </div>
+        <div class="rounded-2xl glass border border-line p-6">
+          <div class="text-3xl font-extrabold text-leaf">02</div>
+          <div class="font-semibold mt-2">Tooling & Sampling</div>
+          <p class="text-sm text-white/75 mt-1">Rapid prototypes for approval.</p>
+        </div>
+        <div class="rounded-2xl glass border border-line p-6">
+          <div class="text-3xl font-extrabold text-leaf">03</div>
+          <div class="font-semibold mt-2">Production & QC</div>
+          <p class="text-sm text-white/75 mt-1">Tolerances & finish checks at every stage.</p>
+        </div>
+        <div class="rounded-2xl glass border border-line p-6">
+          <div class="text-3xl font-extrabold text-leaf">04</div>
+          <div class="font-semibold mt-2">Dispatch & Support</div>
+          <p class="text-sm text-white/75 mt-1">Insured packaging • Pan-India logistics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS (COUNTERS) ============ -->
+  <section id="stats" class="py-16 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-8 text-center sa">
+      <div class="glass border border-line rounded-2xl p-8">
+        <div class="text-4xl font-extrabold text-leaf counter" data-target="17">0</div>
+        <p class="text-white/75 mt-2">Years Experience</p>
+      </div>
+      <div class="glass border border-line rounded-2xl p-8">
+        <div class="text-4xl font-extrabold text-leaf counter" data-target="500">0</div>
+        <p class="text-white/75 mt-2">Clients Served</p>
+      </div>
+      <div class="glass border border-line rounded-2xl p-8">
+        <div class="text-4xl font-extrabold text-leaf counter" data-target="1200">0</div>
+        <p class="text-white/75 mt-2">SKUs Delivered</p>
+      </div>
+      <div class="glass border border-line rounded-2xl p-8">
+        <div class="text-4xl font-extrabold text-leaf counter" data-target="55">0</div>
+        <p class="text-white/75 mt-2">Cities Covered</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS SLIDER ============ -->
+  <section class="py-16 lg:py-24 bg-black/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl md:text-4xl">What Clients <span class="text-leaf">Say</span></h2>
+        <p class="text-white/75 mt-2">Reliability that keeps projects moving.</p>
+      </header>
+
+      <div class="mt-10 relative sa">
+        <div id="slider" class="overflow-hidden rounded-2xl border border-line glass">
+          <div id="slides" class="flex transition-transform duration-700 ease-out">
+            <!-- Slide 1 -->
+            <blockquote class="min-w-full p-8 md:p-12">
+              <p class="text-lg md:text-xl leading-relaxed">“Excellent finish & on-time supplies — Dream Cast Metal Scrap has become our go-to for hinges and glass fittings.”</p>
+              <footer class="text-white/70 mt-4">— Builder Partner, Mumbai</footer>
+            </blockquote>
+            <!-- Slide 2 -->
+            <blockquote class="min-w-full p-8 md:p-12">
+              <p class="text-lg md:text-xl leading-relaxed">“Their CNC brass parts matched our tolerances perfectly. Great communication throughout.”</p>
+              <footer class="text-white/70 mt-4">— Industrial Client, Pune</footer>
+            </blockquote>
+            <!-- Slide 3 -->
+            <blockquote class="min-w-full p-8 md:p-12">
+              <p class="text-lg md:text-xl leading-relaxed">“Pricing is competitive and quality is consistent — exactly what we need for our furniture line.”</p>
+              <footer class="text-white/70 mt-4">— Furniture OEM, NCR</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-2 mt-4">
+          <button data-slide="0" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-leaf"></button>
+          <button data-slide="1" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-leaf"></button>
+          <button data-slide="2" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-leaf"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY STRIP ============ -->
+  <section id="gallery" class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 sa">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <img class="rounded-xl h-44 w-full object-cover" src="machine.jpg" alt="">
+        <img class="rounded-xl h-44 w-full object-cover" src="image.jpeg" alt="">
+        <img class="rounded-xl h-44 w-full object-cover" src="hardware2.jpeg" alt="">
+        <img class="rounded-xl h-44 w-full object-cover" src="workshop.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="py-16 lg:py-24 bg-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-start">
+      <div class="sa">
+        <h2 class="font-display text-3xl md:text-4xl">Let’s <span class="text-leaf">Talk</span></h2>
+        <p class="text-white/80 mt-2">Tell us what you’re building — we’ll craft the hardware for it.</p>
+
+        <ul class="mt-6 space-y-3 text-white/85">
+          <li>📞 <a href="tel:8200932775" class="link-underline">+91 82009 32775</a></li>
+          <li>📧 <a href="mailto:Tahergandhi502@gmail.com" class="link-underline">Tahergandhi502@gmail.com</a></li>
+          <li>📍 Jamnagar, Gujarat, India</li>
+        </ul>
+
+        <div class="mt-6 rounded-xl overflow-hidden border border-line">
+          <iframe class="w-full h-56" src="https://maps.google.com/maps?q=Jamnagar&t=&z=10&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <form class="sa rounded-2xl glass border border-line p-6 grid gap-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="w-full rounded-lg bg-black/40 border border-line px-4 py-3 placeholder-white/50" placeholder="Your Name" required />
+          <input class="w-full rounded-lg bg-black/40 border border-line px-4 py-3 placeholder-white/50" placeholder="Phone / WhatsApp" />
+        </div>
+        <input type="email" class="w-full rounded-lg bg-black/40 border border-line px-4 py-3 placeholder-white/50" placeholder="Email" required />
+        <input class="w-full rounded-lg bg-black/40 border border-line px-4 py-3 placeholder-white/50" placeholder="Company / Project" />
+        <select class="w-full rounded-lg bg-black/40 border border-line px-4 py-3">
+          <option>Inquiry Type</option>
+          <option>Product Catalog</option>
+          <option>Bulk Order</option>
+          <option>CNC Custom Parts</option>
+          <option>General</option>
+        </select>
+        <textarea rows="4" class="w-full rounded-lg bg-black/40 border border-line px-4 py-3 placeholder-white/50" placeholder="Message"></textarea>
+        <div class="flex flex-wrap gap-3">
+          <button class="btn rounded-lg bg-leaf text-black px-6 py-3 font-semibold shadow-glow hover:bg-mint">Send Message</button>
+          <a href="https://wa.me/918200932775" target="_blank" class="btn rounded-lg border border-line px-6 py-3">WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-line bg-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-sm text-white/75 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© <span id="y"></span> Dream Cast Metal Scrap. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.talentronaut.in/" class="link-underline text-leaf">Designed by Talentronaut Technologies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // Year + Mobile Menu
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (menuBtn) menuBtn.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+
+    // Scroll progress + nav style
+    const progress = document.getElementById('progress');
+    const header = document.getElementById('nav');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
+      progress.style.width = (sc/max)*100 + '%';
+      header.classList.toggle('shadow-lg', sc > 6);
+    }, {passive:true});
+
+    // IntersectionObserver reveal
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.16, rootMargin:'0px 0px -60px 0px'});
+    document.querySelectorAll('.sa').forEach(el=> io.observe(el));
+
+    // Counters (activate when in view)
+    const counters = document.querySelectorAll('.counter');
+    const countObserver = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'),10) || 0;
+          const dur = 1200;
+          const start = performance.now();
+          const tick = (now)=>{
+            const p = Math.min(1, (now-start)/dur);
+            el.textContent = Math.floor(p*target);
+            if(p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          obs.unobserve(el);
+        }
+      });
+    }, {threshold:.4});
+    counters.forEach(c=> countObserver.observe(c));
+
+    // Simple testimonials slider
+    const slidesWrap = document.getElementById('slides');
+    const dots = document.querySelectorAll('[data-slide]');
+    let current = 0;
+    function go(n){
+      current = n;
+      slidesWrap.style.transform = `translateX(-${n*100}%)`;
+      dots.forEach((d,i)=> d.style.background = i===n ? 'rgba(34,197,94,1)' : 'rgba(255,255,255,.3)');
+    }
+    dots.forEach(d=> d.addEventListener('click', ()=> go(parseInt(d.dataset.slide,10))));
+    setInterval(()=> go((current+1)%3), 5000);
+
+    // Magnetic buttons (subtle)
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        btn.style.setProperty('--rx', (x - r.width/2)/18 + 'deg');
+        btn.style.setProperty('--ry', -(y - r.height/2)/18 + 'deg');
+        btn.style.transform = `perspective(600px) rotateX(var(--ry)) rotateY(var(--rx))`;
+      });
+      btn.addEventListener('mouseleave', ()=>{
+        btn.style.transform = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
